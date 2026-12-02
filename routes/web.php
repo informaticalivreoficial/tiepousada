@@ -9,7 +9,6 @@ use App\Http\Controllers\Admin\{
     UserController,
     EmailController,
     PostController,
-    CatPostController,
     ConfigController,
     GaleriaController,
     MenuController,
@@ -25,6 +24,8 @@ use App\Http\Controllers\Web\SendWhatsappController;
 use App\Http\Controllers\Web\WebController;
 use App\Livewire\Admin\Apartamentos\Form as ApartamentoForm;
 use App\Livewire\Admin\Apartamentos\Index as ApartamentoIndex;
+use App\Livewire\Admin\Categorias\Form as CategoriaForm;
+use App\Livewire\Admin\Categorias\Index as CategoriaIndex;
 use App\Livewire\Admin\Selos\Form as SeloForm;
 use App\Livewire\Admin\Selos\Index as SeloIndex;
 
@@ -136,13 +137,9 @@ Route::prefix('admin')->middleware('auth')->group( function(){
     Route::get('configuracoes', [ConfigController::class, 'editar'])->name('configuracoes.editar');
 
     //********************* Categorias para Posts *******************************/
-    Route::get('categorias/delete', [CatPostController::class, 'delete'])->name('categorias.delete');
-    Route::delete('categorias/deleteon', [CatPostController::class, 'deleteon'])->name('categorias.deleteon');
-    Route::put('categorias/posts/{id}', [CatPostController::class, 'update'])->name('categorias.update');
-    Route::get('categorias/{id}/edit', [CatPostController::class, 'edit'])->name('categorias.edit');
-    Route::match(['post', 'get'],'posts/categorias/create/{catpai}', [CatPostController::class, 'create'])->name('categorias.create');
-    Route::post('posts/categorias/store', [CatPostController::class, 'store'])->name('categorias.store');
-    Route::get('posts/categorias', [CatPostController::class, 'index'])->name('categorias.index');
+    Route::get('posts/categorias', CategoriaIndex::class)->name('categorias.index');
+    Route::get('posts/categorias/create/{catpai?}', CategoriaForm::class)->name('categorias.create');
+    Route::get('categorias/{categoria}/edit', CategoriaForm::class)->name('categorias.edit');
 
     //********************** Blog ************************************************/
     Route::match(['post', 'get'], 'posts/destaque', [PostController::class, 'destaqueMark'])->name('posts.destaque');
