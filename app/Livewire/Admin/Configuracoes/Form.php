@@ -5,11 +5,14 @@ namespace App\Livewire\Admin\Configuracoes;
 use App\Http\Controllers\Admin\SitemapController;
 use App\Models\Configuracoes;
 use App\Models\Template;
+use BaconQrCode\Renderer\Image\SvgImageBackEnd;
+use BaconQrCode\Renderer\ImageRenderer;
+use BaconQrCode\Renderer\RendererStyle\RendererStyle;
+use BaconQrCode\Writer;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use LaravelQRCode\Facades\QRCode;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -408,15 +411,14 @@ class Form extends Component
     {
         $url = $this->dominio !== '' ? $this->dominio : (string) config('app.url');
 
-        ob_start();
-
         try {
-            QRCode::url($url)->setSize(8)->setMargin(2)->svg();
+            $renderer = new ImageRenderer(new RendererStyle(180, 2), new SvgImageBackEnd());
+
+            return (new Writer($renderer))->writeString($url);
         } catch (\Throwable $e) {
             // URL inválida: devolve um SVG vazio.
+            return '';
         }
-
-        return (string) ob_get_clean();
     }
 
     public function render()

@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\URL;
@@ -31,25 +32,31 @@ class AppServiceProvider extends ServiceProvider
         Schema::defaultStringLength(191);
         Blade::aliasComponent('admin.components.message', 'message');
 
-        //Newsletter FORM
-        $newsletter = \App\Models\NewsletterCat::where('sistema', 1)->where('status', 1)->get();
-        View()->share('newsletterForm', $newsletter);
+        /*
+         * Dados globais das views. Carregados sob demanda (no primeiro render)
+         * e memorizados, para que comandos artisan como config:cache,
+         * route:cache e view:cache não consultem o banco durante o build.
+         */
+        View::composer('*', function ($view) {
+            static $dadosGlobais = null;
 
-        //Links
-        $Links = \App\Models\Menu::whereNull('id_pai')->orderby('created_at', 'DESC')
-                        ->available()
-                        ->get();        
-        View()->share('Links', $Links);
+            if ($dadosGlobais === null) {
+                $dadosGlobais = [
+                    //Newsletter FORM
+                    'newsletterForm' => \App\Models\NewsletterCat::where('sistema', 1)->where('status', 1)->get(),
+                    //Links
+                    'Links' => \App\Models\Menu::whereNull('id_pai')->orderby('created_at', 'DESC')
+                                    ->available()
+                                    ->get(),
+                    'configuracoes' => \App\Models\Configuracoes::find(1),
+                    'gbGallery' => \App\Models\Galeria::available()->inRandomOrder()->limit(3)->get(),
+                    'selos' => \App\Models\Selo::orderBy('created_at', 'DESC')->available()->limit(4)->get(),
+                ];
+            }
 
-        $configuracoes = \App\Models\Configuracoes::find(1); 
-        View()->share('configuracoes', $configuracoes);
+            $view->with($dadosGlobais);
+        });
 
-        $gbGallery = \App\Models\Galeria::available()->inRandomOrder()->limit(3)->get(); 
-        View()->share('gbGallery', $gbGallery);
-
-        $selos = \App\Models\Selo::orderBy('created_at', 'DESC')->available()->limit(4)->get(); 
-        View()->share('selos', $selos);
-        
         Paginator::useBootstrap();
     }
 }
