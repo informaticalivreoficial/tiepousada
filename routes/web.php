@@ -24,6 +24,8 @@ use App\Http\Controllers\Web\RssFeedController;
 use App\Http\Controllers\Web\SendEmailController;
 use App\Http\Controllers\Web\SendWhatsappController;
 use App\Http\Controllers\Web\WebController;
+use App\Livewire\Admin\Apartamentos\Form as ApartamentoForm;
+use App\Livewire\Admin\Apartamentos\Index as ApartamentoIndex;
 
 Route::group(['namespace' => 'Web', 'as' => 'web.'], function () {
 
@@ -238,10 +240,10 @@ Route::prefix('admin')->middleware('auth')->group( function(){
     Route::get('apartamentos/set-status', [ApartamentoController::class, 'apartamentoSetStatus'])->name('apartamentos.SetStatus');
     Route::delete('apartamentos/image-remove', [ApartamentoController::class, 'imageRemove'])->name('apartamentos.imageRemove');
     Route::put('apartamentos/{id}', [ApartamentoController::class, 'update'])->name('apartamentos.update');
-    Route::get('apartamentos/{id}/edit', [ApartamentoController::class, 'edit'])->name('apartamentos.edit');
-    Route::get('apartamentos/create', [ApartamentoController::class, 'create'])->name('apartamentos.create');
+    Route::get('apartamentos/{apartamento}/edit', ApartamentoForm::class)->name('apartamentos.edit');
+    Route::get('apartamentos/create', ApartamentoForm::class)->name('apartamentos.create');
     Route::post('apartamentos/store', [ApartamentoController::class, 'store'])->name('apartamentos.store');
-    Route::get('apartamentos', [ApartamentoController::class, 'index'])->name('apartamentos.index');
+    Route::get('apartamentos', ApartamentoIndex::class)->name('apartamentos.index');
 
     //******************** Sitemap *********************************************/
     Route::get('gerarxml', [SitemapController::class, 'gerarxml'])->name('gerarxml');

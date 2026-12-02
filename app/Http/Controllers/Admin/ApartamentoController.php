@@ -17,19 +17,6 @@ use Image;
 
 class ApartamentoController extends Controller
 {
-    public function index()
-    {
-        $apartamentos = Apartamento::orderby('titulo', 'DESC')->paginate(25);
-        return view('admin.apartamentos.index', [
-            'apartamentos' => $apartamentos,
-        ]);
-    }
-
-    public function create()
-    {
-        return view('admin.apartamentos.create');
-    }
-
     public function store(ApartamentoRequest $request)
     {
         $criarApartamento = Apartamento::create($request->all());
@@ -57,16 +44,8 @@ class ApartamentoController extends Controller
         }
         
         return redirect()->route('apartamentos.edit', [
-            'id' => $criarApartamento->id
+            'apartamento' => $criarApartamento->id
         ])->with(['color' => 'success', 'message' => 'Apartamento cadastrado com sucesso!']);
-    }
-
-    public function edit($id)
-    {
-        $apartamento = Apartamento::where('id', $id)->first();        
-        return view('admin.apartamentos.edit', [
-            'apartamento' => $apartamento
-        ]);
     }
 
     public function update(ApartamentoRequest $request, $id)
@@ -116,7 +95,7 @@ class ApartamentoController extends Controller
         }
 
         return redirect()->route('apartamentos.edit', [
-            'id' => $apartamento->id,
+            'apartamento' => $apartamento->id,
         ])->with(['color' => 'success', 'message' => 'Apartamento atualizado com sucesso!']);
     }
 
