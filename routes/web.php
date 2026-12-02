@@ -7,8 +7,7 @@ use App\Http\Controllers\Admin\{
     ApartamentoController,
     EmailController,
     ConfigController,
-    SitemapController,
-    WhatsappController
+    SitemapController
 };
 use App\Http\Controllers\Web\RssFeedController;
 use App\Http\Controllers\Web\SendEmailController;
@@ -39,6 +38,10 @@ use App\Livewire\Admin\Slides\Index as SlideIndex;
 use App\Livewire\Admin\Usuarios\Form as UserForm;
 use App\Livewire\Admin\Usuarios\Index as UserIndex;
 use App\Livewire\Admin\Usuarios\Show as UserShow;
+use App\Livewire\Admin\Whatsapp\Listas\Form as WhatsappListaForm;
+use App\Livewire\Admin\Whatsapp\Listas\Index as WhatsappListaIndex;
+use App\Livewire\Admin\Whatsapp\Numeros\Form as WhatsappNumeroForm;
+use App\Livewire\Admin\Whatsapp\Numeros\Index as WhatsappNumeroIndex;
 
 Route::group(['namespace' => 'Web', 'as' => 'web.'], function () {
 
@@ -100,24 +103,13 @@ Route::prefix('admin')->middleware('auth')->group( function(){
     Route::get('listas/{id}/editar', NewsletterListaForm::class)->name('listas.edit');
 
     //******************************* WhatsApp *********************************************/
-    Route::match(['post', 'get'], 'whatsapp/padrao', [WhatsappController::class, 'padraoMark'])->name('lista.whatsapp.padrao');
-    Route::get('whatsapp/listas/set-status', [WhatsappController::class, 'listaSetStatus'])->name('lista.whatsapp.SetStatus');
-    Route::get('whatsapp/listas/delete', [WhatsappController::class, 'listaDelete'])->name('lista.whatsapp.delete');
-    Route::delete('whatsapp/listas/deleteon', [WhatsappController::class, 'listaDeleteon'])->name('lista.whatsapp.deleteon');
-    Route::put('whatsapp/listas/{id}', [WhatsappController::class, 'listaUpdate'])->name('lista.whatsapp.update');
-    Route::get('whatsapp/listas/{id}/editar', [WhatsappController::class, 'listaEdit'])->name('lista.whatsapp.edit');
-    Route::get('whatsapp/listas/cadastrar', [WhatsappController::class, 'listaCreate'])->name('lista.whatsapp.create');
-    Route::post('whatsapp/listas/store', [WhatsappController::class, 'listaStore'])->name('lista.whatsapp.store');
-    Route::get('whatsapp/listas', [WhatsappController::class, 'listas'])->name('listas.whatsapp');
+    Route::get('whatsapp/listas', WhatsappListaIndex::class)->name('listas.whatsapp');
+    Route::get('whatsapp/listas/cadastrar', WhatsappListaForm::class)->name('lista.whatsapp.create');
+    Route::get('whatsapp/listas/{id}/editar', WhatsappListaForm::class)->name('lista.whatsapp.edit');
 
-    Route::put('whatsapp/numero/{id}', [WhatsappController::class, 'numeroUpdate'])->name('lista.numero.update');
-    Route::get('whatsapp/set-status', [WhatsappController::class, 'numeroSetStatus'])->name('lista.numero.SetStatus');
-    Route::get('whatsapp/numero/{id}/edit', [WhatsappController::class, 'numeroEdit'])->name('lista.numero.edit');
-    Route::get('whatsapp/numero/delete', [WhatsappController::class, 'numeroDelete'])->name('lista.numero.delete');
-    Route::delete('whatsapp/numero/deleteon', [WhatsappController::class, 'numeroDeleteon'])->name('lista.numero.deleteon');
-    Route::get('whatsapp/numero/cadastrar', [WhatsappController::class, 'numeroCreate'])->name('lista.numero.create');
-    Route::post('whatsapp/numero/store', [WhatsappController::class, 'numeroStore'])->name('lista.numero.store');
-    Route::get('whatsapp/numeros/categoria/{categoria}', [WhatsappController::class, 'numeros'])->name('lista.numeros');
+    Route::get('whatsapp/numeros/categoria/{categoria}', WhatsappNumeroIndex::class)->name('lista.numeros');
+    Route::get('whatsapp/numero/cadastrar', WhatsappNumeroForm::class)->name('lista.numero.create');
+    Route::get('whatsapp/numero/{id}/edit', WhatsappNumeroForm::class)->name('lista.numero.edit');
 
     //******************* Slides ************************************************/
     Route::get('slides', SlideIndex::class)->name('slides.index');
