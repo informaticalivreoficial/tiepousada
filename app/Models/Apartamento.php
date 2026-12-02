@@ -342,7 +342,15 @@ class Apartamento extends Model
         if(empty($param)){
             return null;
         }
-        return str_replace(',', '.', str_replace('.', '', $param));
+
+        $limpo = preg_replace('/[^0-9,\.]/', '', $param);
+
+        if (str_contains($limpo, ',')) {
+            $limpo = str_replace('.', '', $limpo);
+            $limpo = str_replace(',', '.', $limpo);
+        }
+
+        return $limpo;
     }
 
     private function clearField(?string $param)
