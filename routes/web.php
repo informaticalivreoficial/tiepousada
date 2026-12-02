@@ -9,7 +9,6 @@ use App\Http\Controllers\Admin\{
     EmailController,
     PostController,
     ConfigController,
-    GaleriaController,
     NewsletterController,
     ReservaController,
     SitemapController,
@@ -25,6 +24,8 @@ use App\Livewire\Admin\Avaliacoes\Form as AvaliacaoForm;
 use App\Livewire\Admin\Avaliacoes\Index as AvaliacaoIndex;
 use App\Livewire\Admin\Categorias\Form as CategoriaForm;
 use App\Livewire\Admin\Categorias\Index as CategoriaIndex;
+use App\Livewire\Admin\Galerias\Form as GaleriaForm;
+use App\Livewire\Admin\Galerias\Index as GaleriaIndex;
 use App\Livewire\Admin\Menus\Form as MenuForm;
 use App\Livewire\Admin\Menus\Index as MenuIndex;
 use App\Livewire\Admin\Selos\Form as SeloForm;
@@ -192,16 +193,9 @@ Route::prefix('admin')->middleware('auth')->group( function(){
     Route::get('menus/{menu}/edit', MenuForm::class)->name('menus.edit');
 
     //****************************** Galerias *******************************************/
-    Route::get('galerias/set-status', [GaleriaController::class, 'galeriaSetStatus'])->name('galerias.galeriaSetStatus');
-    Route::delete('galerias/deleteon', [GaleriaController::class, 'deleteon'])->name('galerias.deleteon');
-    Route::post('galerias/image-set-cover', [GaleriaController::class, 'imageSetCover'])->name('galerias.imageSetCover');
-    Route::delete('galerias/image-remove', [GaleriaController::class, 'imageRemove'])->name('galerias.imageRemove');
-    Route::get('galerias/delete', [GaleriaController::class, 'delete'])->name('galerias.delete');
-    Route::put('galerias/{id}', [GaleriaController::class, 'update'])->name('galerias.update');
-    Route::get('galerias/{id}/edit', [GaleriaController::class, 'edit'])->name('galerias.edit');
-    Route::get('galerias/create', [GaleriaController::class, 'create'])->name('galerias.create');
-    Route::post('galerias/store', [GaleriaController::class, 'store'])->name('galerias.store');
-    Route::get('/galerias', [GaleriaController::class, 'index'])->name('galerias.index');
+    Route::get('galerias', GaleriaIndex::class)->name('galerias.index');
+    Route::get('galerias/create', GaleriaForm::class)->name('galerias.create');
+    Route::get('galerias/{galeria}/edit', GaleriaForm::class)->name('galerias.edit');
 
     /** Reservas */
     Route::get('reservas/delete', [ReservaController::class, 'delete'])->name('reservas.delete');
