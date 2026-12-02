@@ -36,6 +36,26 @@ class WebController extends Controller
         $this->seo = new Seo();        
     }
 
+    /**
+     * Nome do tema público em uso. Se o valor salvo em configurações não
+     * corresponder a uma pasta existente em resources/views/web, cai para
+     * "default" para não derrubar o site com "view not found".
+     */
+    protected function temaAtual(): string
+    {
+        $tema = (string) ($this->configService->getConfig()->template ?? 'default');
+
+        if ($tema === '' || ! is_dir(resource_path('views/web/' . $tema))) {
+            \Illuminate\Support\Facades\Log::warning('Tema público inexistente, usando default.', [
+                'template' => $tema,
+            ]);
+
+            return 'default';
+        }
+
+        return $tema;
+    }
+
     public function home()
     {
         $paginas = Post::orderBy('created_at', 'DESC')->where('tipo', 'pagina')
@@ -58,7 +78,7 @@ class WebController extends Controller
             $this->configService->getConfig()->getMetaImg() ?? 'https://informaticalivre.com/media/metaimg.jpg'
         ); 
 
-		return view('web.'.$this->configService->getConfig()->template.'.home',[
+        return view('web.'.$this->temaAtual().'.home',[
             'head' => $head,            
             'slides' => $slides,           
             'paginas' => $paginas,
@@ -74,7 +94,7 @@ class WebController extends Controller
             $this->configService->getConfig()->getMetaImg() ?? 'https://informaticalivre.com/media/metaimg.jpg'
         );
 
-        return view('web.'.$this->configService->getConfig()->template.'.politica',[
+        return view('web.'.$this->temaAtual().'.politica',[
             'head' => $head
         ]);
     }
@@ -87,7 +107,7 @@ class WebController extends Controller
             route('web.blog.artigos'),
             $this->configService->getMetaImg() ?? 'https://informaticalivre.com/media/metaimg.jpg'
         );
-        return view('web.'.$this->configService->getConfig()->template.'.blog.artigos', [
+        return view('web.'.$this->temaAtual().'.blog.artigos', [
             'head' => $head,
             'posts' => $posts
         ]);
@@ -113,7 +133,7 @@ class WebController extends Controller
             $post->cover() ?? $this->configService->getConfig()->getMetaImg()
         );
 
-        return view('web.'.$this->configService->getConfig()->template.'.blog.artigo', [
+        return view('web.'.$this->temaAtual().'.blog.artigo', [
             'head' => $head,
             'post' => $post,
             'postsMais' => $postsMais
@@ -139,7 +159,7 @@ class WebController extends Controller
             $post->cover() ?? $this->configService->getConfig()->getMetaImg()
         );
 
-        return view('web.'.$this->configService->getConfig()->template.'.pagina', [
+        return view('web.'.$this->temaAtual().'.pagina', [
             'head' => $head,
             'post' => $post,
             'postsMais' => $postsMais
@@ -154,7 +174,7 @@ class WebController extends Controller
             $this->configService->getConfig()->getMetaImg() ?? 'https://informaticalivre.com/media/metaimg.jpg'
         );        
 
-        return view('web.'.$this->configService->getConfig()->template.'.atendimento', [
+        return view('web.'.$this->temaAtual().'.atendimento', [
             'head' => $head            
         ]);
     }
@@ -167,7 +187,7 @@ class WebController extends Controller
             route('web.acomodacoes'),
             $this->configService->getConfig()->getMetaImg() ?? 'https://informaticalivre.com/media/metaimg.jpg'
         );
-        return view('web.'.$this->configService->getConfig()->template.'.acomodacoes.index',[
+        return view('web.'.$this->temaAtual().'.acomodacoes.index',[
             'head' => $head,
             'acomodacoes' => $acomodacoes
         ]);
@@ -184,7 +204,7 @@ class WebController extends Controller
             $this->configService->getConfig()->getMetaImg() ?? 'https://informaticalivre.com/media/metaimg.jpg'
         );
         
-        return view('web.'.$this->configService->getConfig()->template.'.acomodacoes.reservar',[
+        return view('web.'.$this->temaAtual().'.acomodacoes.reservar',[
             'head' => $head,
             'dadosForm' => $dadosForm,
             'politicareserva' => $politicareserva
@@ -208,7 +228,7 @@ class WebController extends Controller
             route('web.acomodacao', ['slug' => $acomodacao->slug]),
             $this->configService->getConfig()->getMetaImg() ?? 'https://informaticalivre.com/media/metaimg.jpg'
         );
-        return view('web.'.$this->configService->getConfig()->template.'.acomodacoes.acomodacao',[
+        return view('web.'.$this->temaAtual().'.acomodacoes.acomodacao',[
             'head' => $head,
             'acomodacao' => $acomodacao,
             'acomodacoes' => $acomodacoes
@@ -223,7 +243,7 @@ class WebController extends Controller
             $this->configService->getConfig()->getMetaImg() ?? 'https://informaticalivre.com/media/metaimg.jpg'
         );
 
-        return view('web.'.$this->configService->getConfig()->template.'.cliente.avaliacao',[
+        return view('web.'.$this->temaAtual().'.cliente.avaliacao',[
             'head' => $head
         ]);
     }
@@ -245,7 +265,7 @@ class WebController extends Controller
             $this->configService->getConfig()->getMetaImg() ?? 'https://informaticalivre.com/media/metaimg.jpg'
         );
 
-        return view('web.'.$this->configService->getConfig()->template.'.galerias',[
+        return view('web.'.$this->temaAtual().'.galerias',[
             'galerias' => $galerias,
             'head' => $head
         ]);
@@ -261,7 +281,7 @@ class WebController extends Controller
             $this->configService->getConfig()->getMetaImg() ?? 'https://informaticalivre.com/media/metaimg.jpg'
         );
 
-        return view('web.'.$this->configService->getConfig()->template.'.galeria',[
+        return view('web.'.$this->temaAtual().'.galeria',[
             'galeria' => $galeria,
             'head' => $head
         ]);

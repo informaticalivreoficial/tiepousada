@@ -21,8 +21,13 @@ class RssFeedController extends Controller
     {
         $posts = Post::orderBy('created_at', 'DESC')->where('tipo', 'artigo')->postson()->limit(10)->get();
         $paginas = Post::orderBy('created_at', 'DESC')->where('tipo', 'pagina')->postson()->limit(10)->get();
-        
-        return response()->view('web.'.$this->configService->getConfig()->template.'.feed', [
+
+        $tema = (string) ($this->configService->getConfig()->template ?? 'default');
+        if ($tema === '' || ! is_dir(resource_path('views/web/' . $tema))) {
+            $tema = 'default';
+        }
+
+        return response()->view('web.'.$tema.'.feed', [
             'posts' => $posts,
             'paginas' => $paginas
         ])->header('Content-Type', 'application/xml');

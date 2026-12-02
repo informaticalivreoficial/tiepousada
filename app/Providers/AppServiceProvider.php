@@ -41,6 +41,23 @@ class AppServiceProvider extends ServiceProvider
             static $dadosGlobais = null;
 
             if ($dadosGlobais === null) {
+                $configuracoes = \App\Models\Configuracoes::find(1);
+
+                // Garante que o tema salvo corresponda a uma pasta real.
+                // Sem isso, um valor como "Tema-2024" (T maiúsculo) derruba
+                // o site com "View [web.Tema-2024.home] not found".
+                if ($configuracoes) {
+                    $tema = (string) $configuracoes->template;
+
+                    if ($tema === '' || ! is_dir(resource_path('views/web/' . $tema))) {
+                        \Illuminate\Support\Facades\Log::warning('Tema público inexistente, usando default.', [
+                            'template' => $tema,
+                        ]);
+
+                        $configuracoes->template = 'default';
+                    }
+                }
+
                 $dadosGlobais = [
                     //Newsletter FORM
                     'newsletterForm' => \App\Models\NewsletterCat::where('sistema', 1)->where('status', 1)->get(),
@@ -48,7 +65,7 @@ class AppServiceProvider extends ServiceProvider
                     'Links' => \App\Models\Menu::whereNull('id_pai')->orderby('created_at', 'DESC')
                                     ->available()
                                     ->get(),
-                    'configuracoes' => \App\Models\Configuracoes::find(1),
+                    'configuracoes' => $configuracoes,
                     'gbGallery' => \App\Models\Galeria::available()->inRandomOrder()->limit(3)->get(),
                     'selos' => \App\Models\Selo::orderBy('created_at', 'DESC')->available()->limit(4)->get(),
                 ];
