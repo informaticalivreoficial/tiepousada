@@ -202,16 +202,12 @@
 
                     <div>
                         <label class="form-label" for="content">Conteúdo</label>
-                        <textarea
+                        <x-editor
                             id="content"
                             wire:model="content"
-                            rows="16"
-                            class="form-textarea"
                             placeholder="Conteúdo do post..."
-                        ></textarea>
-                        <p class="form-help">
-                            O editor rico (Summernote) saiu junto com o jQuery. Por enquanto, o conteúdo é editado como texto/HTML.
-                        </p>
+                            height="20rem"
+                        />
                         @error('content')
                             <p class="form-error">{{ $message }}</p>
                         @enderror

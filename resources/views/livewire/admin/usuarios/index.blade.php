@@ -114,14 +114,13 @@
                                         </a>
                                     @endif
                                     @if (! empty($usuario->email))
-                                        <form action="{{ route('email.send') }}" method="post">
-                                            @csrf
-                                            <input type="hidden" name="nome" value="{{ $usuario->name }}">
-                                            <input type="hidden" name="email" value="{{ $usuario->email }}">
-                                            <button type="submit" class="btn btn-secondary btn-sm" title="Enviar e-mail">
-                                                <i class="fas fa-envelope"></i>
-                                            </button>
-                                        </form>
+                                        <a
+                                            href="{{ route('email.send', ['nome' => $usuario->name, 'email' => $usuario->email]) }}"
+                                            class="btn btn-secondary btn-sm"
+                                            title="Enviar e-mail"
+                                        >
+                                            <i class="fas fa-envelope"></i>
+                                        </a>
                                     @endif
                                     <a
                                         href="{{ route('users.view', ['id' => $usuario->id]) }}"

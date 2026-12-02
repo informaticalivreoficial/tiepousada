@@ -157,14 +157,12 @@
 
                     <div>
                         <label class="form-label" for="content">Descrição</label>
-                        <textarea
+                        <x-editor
                             id="content"
                             wire:model="content"
-                            rows="10"
-                            class="form-textarea"
                             placeholder="Descrição do slide..."
-                        ></textarea>
-                        <p class="form-help">O editor rico será reavaliado em uma etapa futura; por enquanto, use texto simples.</p>
+                            height="14rem"
+                        />
                         @error('content')
                             <p class="form-error">{{ $message }}</p>
                         @enderror

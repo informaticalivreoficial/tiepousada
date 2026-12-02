@@ -91,14 +91,13 @@
                             </td>
                             <td class="px-4 py-3">
                                 <div class="flex items-center justify-end gap-2">
-                                    <form action="{{ route('email.send') }}" method="post">
-                                        @csrf
-                                        <input type="hidden" name="nome" value="{{ $email->nome }}">
-                                        <input type="hidden" name="email" value="{{ $email->email }}">
-                                        <button type="submit" class="btn btn-secondary btn-sm" title="Enviar e-mail">
-                                            <i class="fas fa-envelope"></i>
-                                        </button>
-                                    </form>
+                                    <a
+                                        href="{{ route('email.send', ['nome' => $email->nome, 'email' => $email->email]) }}"
+                                        class="btn btn-secondary btn-sm"
+                                        title="Enviar e-mail"
+                                    >
+                                        <i class="fas fa-envelope"></i>
+                                    </a>
                                     <a
                                         href="{{ route('listas.newsletter.edit', ['id' => $email->id]) }}"
                                         class="btn btn-secondary btn-sm"

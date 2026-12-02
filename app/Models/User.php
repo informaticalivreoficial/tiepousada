@@ -53,7 +53,12 @@ class User extends Authenticatable
      */
     protected $hidden = [
         'password',
+        'senha',
         'remember_token',
+        'two_factor_code',
+        'two_factor_expires_at',
+        'two_factor_attempts',
+        'two_factor_last_sent_at',
     ];
 
     /**
@@ -63,6 +68,9 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'two_factor_expires_at' => 'datetime',
+        'two_factor_last_sent_at' => 'datetime',
+        'two_factor_attempts' => 'integer',
     ];
 
     /**
@@ -295,15 +303,6 @@ class User extends Authenticatable
     public function setSuperAdminAttribute($value)
     {
         $this->attributes['superadmin'] = ($value === true || $value === 'on' ? 1 : 0);
-    }
-    
-    public function setRememberTokenAttribute($value)
-    {
-        if (empty($value)) {
-            unset($this->attributes['remember_token']);
-            return;
-        }
-        $this->attributes['remember_token'] = bcrypt($value);
     }
     
     public function getCreatedAtAttribute($value)

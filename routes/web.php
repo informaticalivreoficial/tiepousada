@@ -1,14 +1,11 @@
 <?php
 
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\{
-    AdminController,
     ApartamentoController,
-    EmailController,
-    ConfigController,
     SitemapController
 };
+use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Web\RssFeedController;
 use App\Http\Controllers\Web\SendEmailController;
 use App\Http\Controllers\Web\SendWhatsappController;
@@ -19,6 +16,10 @@ use App\Livewire\Admin\Avaliacoes\Form as AvaliacaoForm;
 use App\Livewire\Admin\Avaliacoes\Index as AvaliacaoIndex;
 use App\Livewire\Admin\Categorias\Form as CategoriaForm;
 use App\Livewire\Admin\Categorias\Index as CategoriaIndex;
+use App\Livewire\Admin\Configuracoes\Form as ConfiguracoesForm;
+use App\Livewire\Admin\Dashboard;
+use App\Livewire\Admin\Email\Enviar as EmailEnviar;
+use App\Livewire\Admin\Email\Sucesso as EmailSucesso;
 use App\Livewire\Admin\Galerias\Form as GaleriaForm;
 use App\Livewire\Admin\Galerias\Index as GaleriaIndex;
 use App\Livewire\Admin\Menus\Form as MenuForm;
@@ -42,6 +43,10 @@ use App\Livewire\Admin\Whatsapp\Listas\Form as WhatsappListaForm;
 use App\Livewire\Admin\Whatsapp\Listas\Index as WhatsappListaIndex;
 use App\Livewire\Admin\Whatsapp\Numeros\Form as WhatsappNumeroForm;
 use App\Livewire\Admin\Whatsapp\Numeros\Index as WhatsappNumeroIndex;
+use App\Livewire\Auth\ConfirmPassword;
+use App\Livewire\Auth\ForgotPassword;
+use App\Livewire\Auth\Login;
+use App\Livewire\Auth\ResetPassword;
 
 Route::group(['namespace' => 'Web', 'as' => 'web.'], function () {
 
@@ -120,9 +125,7 @@ Route::prefix('admin')->middleware('auth')->group( function(){
     Route::get('gerarxml', [SitemapController::class, 'gerarxml'])->name('admin.gerarxml');
 
     //******************** Configurações ***************************************/
-    Route::match(['post', 'get'], 'configuracoes/fetchCity', [ConfigController::class, 'fetchCity'])->name('configuracoes.fetchCity');
-    Route::put('configuracoes/{config}', [ConfigController::class, 'update'])->name('configuracoes.update');
-    Route::get('configuracoes', [ConfigController::class, 'editar'])->name('configuracoes.editar');
+    Route::get('configuracoes', ConfiguracoesForm::class)->name('configuracoes.editar');
 
     //********************* Categorias para Posts *******************************/
     Route::get('posts/categorias', CategoriaIndex::class)->name('categorias.index');
@@ -137,10 +140,8 @@ Route::prefix('admin')->middleware('auth')->group( function(){
     Route::get('posts/{id}/edit', PostForm::class)->name('posts.edit');
 
     //*********************** Email **********************************************/
-    Route::get('email/suporte', [EmailController::class, 'suporte'])->name('email.suporte');
-    Route::match(['post', 'get'], 'email/enviar-email', [EmailController::class, 'send'])->name('email.send');
-    Route::post('email/sendEmail', [EmailController::class, 'sendEmail'])->name('email.sendEmail');
-    Route::match(['post', 'get'], 'email/success', [EmailController::class, 'success'])->name('email.success');
+    Route::get('email/enviar-email', EmailEnviar::class)->name('email.send');
+    Route::get('email/success', EmailSucesso::class)->name('email.success');
 
     //*********************** Usuários *******************************************/
     Route::get('usuarios', UserIndex::class)->name('users.index')->defaults('secao', 'clientes');
@@ -191,8 +192,29 @@ Route::prefix('admin')->middleware('auth')->group( function(){
     //******************** Sitemap *********************************************/
     Route::get('gerarxml', [SitemapController::class, 'gerarxml'])->name('gerarxml');
 
-    Route::get('/', [AdminController::class, 'home'])->name('home');
+    Route::get('/', Dashboard::class)->name('home');
 });
 
 
-Auth::routes();
+/*
+|--------------------------------------------------------------------------
+| Autenticação
+|--------------------------------------------------------------------------
+| Login com verificação em duas etapas por e-mail, recuperação de senha
+| e confirmação de senha. As rotas mantêm os nomes usados pelo framework
+| (login, logout, password.request, password.reset, password.confirm).
+*/
+
+Route::middleware('guest')->group(function () {
+    Route::get('login', Login::class)->name('login');
+    Route::get('password/reset', ForgotPassword::class)->name('password.request');
+    Route::get('password/reset/{token}', ResetPassword::class)->name('password.reset');
+});
+
+Route::post('logout', [LogoutController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
+
+Route::get('password/confirm', ConfirmPassword::class)
+    ->middleware('auth')
+    ->name('password.confirm');

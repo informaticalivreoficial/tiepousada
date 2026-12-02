@@ -77,19 +77,13 @@
                             </td>
                             <td class="px-4 py-3">
                                 <div class="flex items-center justify-end gap-2">
-                                    <form action="{{ route('email.send') }}" method="post">
-                                        @csrf
-                                        <input type="hidden" name="nome" value="{{ $avaliacao->name }}">
-                                        <input type="hidden" name="email" value="{{ $avaliacao->email }}">
-                                        <button
-                                            type="submit"
-                                            class="btn btn-secondary btn-sm"
-                                            title="Enviar e-mail"
-                                            {{ empty($avaliacao->email) ? 'disabled' : '' }}
-                                        >
-                                            <i class="fas fa-envelope"></i>
-                                        </button>
-                                    </form>
+                                    <a
+                                        href="{{ empty($avaliacao->email) ? '#' : route('email.send', ['nome' => $avaliacao->name, 'email' => $avaliacao->email]) }}"
+                                        class="btn btn-secondary btn-sm {{ empty($avaliacao->email) ? 'pointer-events-none opacity-50' : '' }}"
+                                        title="Enviar e-mail"
+                                    >
+                                        <i class="fas fa-envelope"></i>
+                                    </a>
                                     <a
                                         href="{{ route('avaliacoes.edit', ['avaliacao' => $avaliacao->id]) }}"
                                         class="btn btn-secondary btn-sm"

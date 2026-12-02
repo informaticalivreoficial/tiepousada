@@ -60,14 +60,12 @@
 
                 <div>
                     <label class="form-label" for="content">Conteúdo</label>
-                    <textarea
+                    <x-editor
                         id="content"
                         wire:model="content"
-                        rows="5"
-                        class="form-textarea"
                         placeholder="Conteúdo da galeria..."
-                    ></textarea>
-                    <p class="form-help">O editor rico será reavaliado em uma etapa futura; por enquanto, use texto simples.</p>
+                        height="12rem"
+                    />
                     @error('content')
                         <p class="form-error">{{ $message }}</p>
                     @enderror

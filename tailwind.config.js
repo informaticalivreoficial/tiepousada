@@ -2,6 +2,7 @@
 module.exports = {
     content: [
         './resources/views/admin/**/*.blade.php',
+        './resources/views/auth/**/*.blade.php',
         './resources/views/livewire/**/*.blade.php',
         './app/Livewire/**/*.php',
         './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',

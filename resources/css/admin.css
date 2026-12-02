@@ -79,3 +79,51 @@
         @apply bg-marca-500 text-white hover:bg-marca-500;
     }
 }
+
+/* Editor de texto rico (Quill) */
+.editor-quill .ql-toolbar.ql-snow {
+    @apply rounded-t-md border-gray-300 bg-gray-50;
+}
+
+.editor-quill .ql-container.ql-snow {
+    @apply rounded-b-md border-gray-300 text-sm;
+    font-family: inherit;
+}
+
+.editor-quill .ql-editor {
+    min-height: var(--editor-min-height, 14rem);
+    @apply text-sm leading-relaxed text-gray-800;
+}
+
+.editor-quill .ql-editor.ql-blank::before {
+    @apply text-gray-400;
+    font-style: normal;
+}
+
+.editor-quill .ql-editor h1 {
+    @apply text-2xl font-bold;
+}
+
+.editor-quill .ql-editor h2 {
+    @apply text-xl font-bold;
+}
+
+.editor-quill .ql-editor h3 {
+    @apply text-lg font-semibold;
+}
+
+.editor-quill .ql-editor ul {
+    @apply list-disc pl-6;
+}
+
+.editor-quill .ql-editor ol {
+    @apply list-decimal pl-6;
+}
+
+.editor-quill .ql-editor blockquote {
+    @apply border-l-4 border-gray-300 pl-4 italic text-gray-600;
+}
+
+.editor-quill .ql-editor a {
+    @apply text-marca-600 underline;
+}

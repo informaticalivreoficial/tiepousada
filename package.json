@@ -31,12 +31,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/informaticalivreoficial/pousada-cavalo-marinho.git"
+    "url": "git+https://github.com/informaticalivreoficial/tiepousada.git"
   },
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/informaticalivreoficial/pousada-cavalo-marinho/issues"
+    "url": "https://github.com/informaticalivreoficial/tiepousada/issues"
   },
-  "homepage": "https://github.com/informaticalivreoficial/pousada-cavalo-marinho#readme"
+  "homepage": "https://github.com/informaticalivreoficial/tiepousada#readme",
+  "dependencies": {
+    "quill": "^2.0.3"
+  }
 }

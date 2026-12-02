@@ -97,6 +97,23 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Autenticação em duas etapas
+    |--------------------------------------------------------------------------
+    |
+    | Configuração do código de segurança enviado por e-mail depois da
+    | validação das credenciais. O código é armazenado com hash no usuário.
+    |
+    */
+
+    'two_factor' => [
+        'enabled' => (bool) env('AUTH_TWO_FACTOR_ENABLED', true),
+        'expire' => (int) env('AUTH_TWO_FACTOR_EXPIRE', 10),
+        'resend' => (int) env('AUTH_TWO_FACTOR_RESEND', 60),
+        'max_attempts' => (int) env('AUTH_TWO_FACTOR_MAX_ATTEMPTS', 5),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Password Confirmation Timeout
     |--------------------------------------------------------------------------
     |

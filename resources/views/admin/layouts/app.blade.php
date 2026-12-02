@@ -8,7 +8,7 @@
     <title>@yield('title', 'Painel') &middot; {{ config('app.name', 'Pousada do Tié') }}</title>
 
     <link rel="stylesheet" href="{{ asset('vendor/fontawesome-free/css/all.min.css') }}">
-    @vite('resources/css/admin.css')
+    @vite(['resources/css/admin.css', 'resources/js/admin.js'])
 
     @livewireStyles
 </head>
