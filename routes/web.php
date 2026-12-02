@@ -5,7 +5,6 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\{
     AdminController,
     ApartamentoController,
-    AvaliacaoController,
     UserController,
     EmailController,
     PostController,
@@ -24,6 +23,8 @@ use App\Http\Controllers\Web\SendWhatsappController;
 use App\Http\Controllers\Web\WebController;
 use App\Livewire\Admin\Apartamentos\Form as ApartamentoForm;
 use App\Livewire\Admin\Apartamentos\Index as ApartamentoIndex;
+use App\Livewire\Admin\Avaliacoes\Form as AvaliacaoForm;
+use App\Livewire\Admin\Avaliacoes\Index as AvaliacaoIndex;
 use App\Livewire\Admin\Categorias\Form as CategoriaForm;
 use App\Livewire\Admin\Categorias\Index as CategoriaIndex;
 use App\Livewire\Admin\Selos\Form as SeloForm;
@@ -179,15 +180,9 @@ Route::prefix('admin')->middleware('auth')->group( function(){
     Route::get('usuarios', [UserController::class, 'index'])->name('users.index');
 
     /** Avaliações */
-    Route::get('avaliacoes/set-status', [AvaliacaoController::class, 'avaliacoesSetStatus'])->name('avaliacoes.avaliacoesSetStatus');
-    Route::match(['post', 'get'], 'avaliacoes/fetchCity', [AvaliacaoController::class, 'fetchCity'])->name('avaliacoes.fetchCity');
-    Route::get('avaliacoes/delete', [AvaliacaoController::class, 'delete'])->name('avaliacoes.delete');
-    Route::delete('avaliacoes/deleteon', [AvaliacaoController::class, 'deleteon'])->name('avaliacoes.deleteon');
-    Route::put('avaliacoes/{id}', [AvaliacaoController::class, 'update'])->name('avaliacoes.update');
-    Route::get('avaliacoes/{id}/edit', [AvaliacaoController::class, 'edit'])->name('avaliacoes.edit');
-    Route::get('avaliacoes/create', [AvaliacaoController::class, 'create'])->name('avaliacoes.create');
-    Route::post('avaliacoes/store', [AvaliacaoController::class, 'store'])->name('avaliacoes.store');
-    Route::get('avaliacoes', [AvaliacaoController::class, 'index'])->name('avaliacoes.index');
+    Route::get('avaliacoes', AvaliacaoIndex::class)->name('avaliacoes.index');
+    Route::get('avaliacoes/create', AvaliacaoForm::class)->name('avaliacoes.create');
+    Route::get('avaliacoes/{avaliacao}/edit', AvaliacaoForm::class)->name('avaliacoes.edit');
 
     //****************************** Selos *******************************************/
     Route::get('selos/{selo}/edit', SeloForm::class)->name('selos.edit');
