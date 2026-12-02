@@ -9,7 +9,6 @@ use App\Http\Controllers\Admin\{
     EmailController,
     ConfigController,
     NewsletterController,
-    ReservaController,
     SitemapController,
     WhatsappController
 };
@@ -29,6 +28,8 @@ use App\Livewire\Admin\Menus\Form as MenuForm;
 use App\Livewire\Admin\Menus\Index as MenuIndex;
 use App\Livewire\Admin\Posts\Form as PostForm;
 use App\Livewire\Admin\Posts\Index as PostIndex;
+use App\Livewire\Admin\Reservas\Form as ReservaForm;
+use App\Livewire\Admin\Reservas\Index as ReservaIndex;
 use App\Livewire\Admin\Selos\Form as SeloForm;
 use App\Livewire\Admin\Selos\Index as SeloIndex;
 use App\Livewire\Admin\Slides\Form as SlideForm;
@@ -189,13 +190,10 @@ Route::prefix('admin')->middleware('auth')->group( function(){
     Route::get('galerias/{galeria}/edit', GaleriaForm::class)->name('galerias.edit');
 
     /** Reservas */
-    Route::get('reservas/delete', [ReservaController::class, 'delete'])->name('reservas.delete');
-    Route::delete('reservas/deleteon', [ReservaController::class, 'deleteon'])->name('reservas.deleteon');
-    Route::put('reservas/{id}', [ReservaController::class, 'update'])->name('reservas.update');
-    Route::get('reservas/{id}/edit', [ReservaController::class, 'edit'])->name('reservas.edit');
-    Route::get('reservas/create', [ReservaController::class, 'create'])->name('reservas.create');
-    Route::get('reservas-pendentes', [ReservaController::class, 'pendentes'])->name('reservas.pendentes');
-    Route::get('reservas-finalizadas', [ReservaController::class, 'finalizadas'])->name('reservas.finalizadas');
+    Route::get('reservas-pendentes', ReservaIndex::class)->name('reservas.pendentes')->defaults('secao', 'reservas-pendentes');
+    Route::get('reservas-finalizadas', ReservaIndex::class)->name('reservas.finalizadas')->defaults('secao', 'reservas-finalizadas');
+    Route::get('reservas/create', ReservaForm::class)->name('reservas.create');
+    Route::get('reservas/{id}/edit', ReservaForm::class)->name('reservas.edit');
 
     /** Apartamentos */
     Route::get('apartamentos/marcadagua', [ApartamentoController::class, 'imageWatermark'])->name('apartamentos.marcadagua');

@@ -127,4 +127,23 @@ class Reservas extends Model
         list($day, $month, $year) = explode('/', $param);
         return (new \DateTime($year . '-' . $month . '-' . $day))->format('Y-m-d');
     }
+
+    /**
+     * Normaliza valores monetários no formato brasileiro (ex.: "R$ 1.234,56").
+     */
+    private function convertStringToDouble($param)
+    {
+        if (empty($param)) {
+            return null;
+        }
+
+        $limpo = preg_replace('/[^0-9,\.]/', '', $param);
+
+        if (str_contains($limpo, ',')) {
+            $limpo = str_replace('.', '', $limpo);
+            $limpo = str_replace(',', '.', $limpo);
+        }
+
+        return $limpo;
+    }
 }
