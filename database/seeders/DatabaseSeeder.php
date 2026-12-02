@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             UsersTableSeeder::class,                        
             CatPostsTableSeeder::class,
             PostsTableSeeder::class,
+            ApartamentoSeeder::class,
         ]);
     }
 }
