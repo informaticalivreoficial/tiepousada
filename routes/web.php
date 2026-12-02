@@ -5,7 +5,6 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\{
     AdminController,
     ApartamentoController,
-    UserController,
     EmailController,
     ConfigController,
     NewsletterController,
@@ -34,6 +33,9 @@ use App\Livewire\Admin\Selos\Form as SeloForm;
 use App\Livewire\Admin\Selos\Index as SeloIndex;
 use App\Livewire\Admin\Slides\Form as SlideForm;
 use App\Livewire\Admin\Slides\Index as SlideIndex;
+use App\Livewire\Admin\Usuarios\Form as UserForm;
+use App\Livewire\Admin\Usuarios\Index as UserIndex;
+use App\Livewire\Admin\Usuarios\Show as UserShow;
 
 Route::group(['namespace' => 'Web', 'as' => 'web.'], function () {
 
@@ -156,18 +158,11 @@ Route::prefix('admin')->middleware('auth')->group( function(){
     Route::match(['post', 'get'], 'email/success', [EmailController::class, 'success'])->name('email.success');
 
     //*********************** Usuários *******************************************/
-    Route::match(['get', 'post'], 'usuarios/pesquisa', [UserController::class, 'search'])->name('users.search');
-    Route::match(['post', 'get'], 'usuarios/fetchCity', [UserController::class, 'fetchCity'])->name('users.fetchCity');
-    Route::delete('usuarios/deleteon', [UserController::class, 'deleteon'])->name('users.deleteon');
-    Route::get('usuarios/set-status', [UserController::class, 'userSetStatus'])->name('users.userSetStatus');
-    Route::get('usuarios/delete', [UserController::class, 'delete'])->name('users.delete');
-    Route::get('usuarios/time', [UserController::class, 'team'])->name('users.team');
-    Route::get('usuarios/view/{id}', [UserController::class, 'show'])->name('users.view');
-    Route::put('usuarios/{id}', [UserController::class, 'update'])->name('users.update');
-    Route::get('usuarios/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
-    Route::get('usuarios/create', [UserController::class, 'create'])->name('users.create');
-    Route::post('usuarios/store', [UserController::class, 'store'])->name('users.store');
-    Route::get('usuarios', [UserController::class, 'index'])->name('users.index');
+    Route::get('usuarios', UserIndex::class)->name('users.index')->defaults('secao', 'clientes');
+    Route::get('usuarios/time', UserIndex::class)->name('users.team')->defaults('secao', 'time');
+    Route::get('usuarios/view/{id}', UserShow::class)->name('users.view');
+    Route::get('usuarios/create', UserForm::class)->name('users.create');
+    Route::get('usuarios/{id}/edit', UserForm::class)->name('users.edit');
 
     /** Avaliações */
     Route::get('avaliacoes', AvaliacaoIndex::class)->name('avaliacoes.index');
