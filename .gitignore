@@ -1,4 +1,5 @@
 /node_modules
+/public/build
 /public/hot
 /public/storage
 /public/.well-known
@@ -17,3 +18,9 @@ yarn-error.log
 /arquivos_locais
 /nbproject/private/
 /nbproject
+/public/error_log
+/public/sitemap.xml
+opencode.json
+/.opencode
+AGENTS.md
+/docs
