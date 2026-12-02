@@ -4,13 +4,28 @@ module.exports = {
         './resources/views/admin/**/*.blade.php',
         './resources/views/auth/**/*.blade.php',
         './resources/views/livewire/**/*.blade.php',
+        './resources/views/web/thema-2026/**/*.blade.php',
         './app/Livewire/**/*.php',
         './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
         './vendor/livewire/livewire/src/Features/SupportFileUploads/views/*.blade.php',
     ],
     theme: {
         extend: {
+            fontFamily: {
+                sans: ['"Droid Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                serif: ['"Droid Serif"', 'Georgia', 'serif'],
+                script: ['Yellowtail', 'cursive'],
+            },
             colors: {
+                // Paleta do tema público "default", preservada no thema-2026.
+                tie: {
+                    yellow: '#fcff66',
+                    green: '#3aa04e',
+                    greenDark: '#189049',
+                    maroon: '#b35954',
+                    dark: '#1a2632',
+                    cream: '#f7f7f7',
+                },
                 // Paleta extraída do tema público thema-2024.
                 marca: {
                     50: '#fff4ec',

@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             ConfigTableSeeder::class,
+            TemplateTableSeeder::class,
             UsersTableSeeder::class,                        
             CatPostsTableSeeder::class,
             PostsTableSeeder::class,

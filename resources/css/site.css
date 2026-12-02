@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-white font-sans text-tie-dark antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-serif;
+    }
+
+    a {
+        @apply transition-colors;
+    }
+}
+
+@layer components {
+    /* Títulos no estilo do tema default: "Bem Vindo A Pousada" */
+    .tie-titulo {
+        @apply mb-10 text-center font-serif text-3xl text-tie-dark md:text-4xl;
+    }
+
+    .tie-titulo span {
+        @apply font-bold text-tie-greenDark;
+    }
+
+    .tie-botao {
+        @apply inline-flex items-center justify-center gap-2 rounded bg-tie-green px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-tie-greenDark focus:outline-none focus:ring-2 focus:ring-tie-green focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .tie-botao-secundario {
+        @apply inline-flex items-center justify-center gap-2 rounded border border-tie-green bg-white px-6 py-3 font-semibold text-tie-greenDark transition hover:bg-tie-green hover:text-white focus:outline-none focus:ring-2 focus:ring-tie-green focus:ring-offset-2;
+    }
+
+    .tie-campo {
+        @apply w-full rounded border border-gray-300 bg-white px-4 py-3 text-sm text-tie-dark placeholder-gray-400 focus:border-tie-green focus:outline-none focus:ring-2 focus:ring-tie-green/30;
+    }
+
+    .tie-label {
+        @apply mb-1 block text-sm font-semibold text-tie-dark;
+    }
+
+    .tie-erro {
+        @apply mt-1 text-sm text-red-600;
+    }
+
+    .tie-card {
+        @apply overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm transition hover:shadow-md;
+    }
+
+    .tie-link {
+        @apply font-semibold text-tie-greenDark hover:text-tie-maroon;
+    }
+
+    .tie-breadcrumb {
+        @apply flex flex-wrap items-center gap-2 text-sm text-white/90;
+    }
+
+    .tie-breadcrumb a {
+        @apply text-white hover:text-tie-yellow;
+    }
+
+    /* Conteúdo HTML vindo do banco (descrições, posts) */
+    .tie-conteudo {
+        @apply text-base leading-relaxed text-gray-700;
+    }
+
+    .tie-conteudo p {
+        @apply mb-4;
+    }
+
+    .tie-conteudo ul {
+        @apply mb-4 list-disc pl-6;
+    }
+
+    .tie-conteudo ol {
+        @apply mb-4 list-decimal pl-6;
+    }
+
+    .tie-conteudo a {
+        @apply font-semibold text-tie-greenDark underline;
+    }
+
+    .tie-conteudo img {
+        @apply my-4 h-auto max-w-full rounded;
+    }
+}
