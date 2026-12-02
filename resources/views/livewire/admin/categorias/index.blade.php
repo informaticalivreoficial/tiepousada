@@ -218,7 +218,7 @@
                         </p>
                         @if ($postsVinculados > 0)
                             <p class="mt-2 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800">
-                                <i class="fas fa-triangle-exclamation mr-1"></i>
+                                <i class="fas fa-exclamation-triangle mr-1"></i>
                                 Ela possui {{ $postsVinculados }} post(s). Ao excluir, os posts vinculados também serão removidos.
                             </p>
                         @endif
