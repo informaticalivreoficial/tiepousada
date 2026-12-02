@@ -57,7 +57,7 @@ class SitemapController extends Controller
         $sitemap->add('/politica-de-privacidade');
         //$sitemap->add('/galerias');
         //$sitemap->add('/blog');
-        $sitemap->writeToDisk('s3', Str::slug($configupdate->nomedosite) . '_sitemap.xml');        
+        $sitemap->writeToDisk(config('filesystems.default'), Str::slug($configupdate->nomedosite) . '_sitemap.xml');        
         
         return response()->json(['success' => true]);
     }

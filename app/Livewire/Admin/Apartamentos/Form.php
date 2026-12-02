@@ -191,7 +191,7 @@ class Form extends Component
             return;
         }
 
-        $diretorio = env('AWS_PASTA') . 'apartamentos/' . $apartamento->id;
+        $diretorio = config('filesystems.prefixo') . 'apartamentos/' . $apartamento->id;
 
         foreach ($this->files as $arquivo) {
             $nome = Str::slug($this->titulo) . '-' . uniqid() . '.' . $arquivo->extension();

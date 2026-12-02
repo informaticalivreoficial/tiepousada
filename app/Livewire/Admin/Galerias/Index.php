@@ -81,7 +81,7 @@ class Index extends Component
             }
         }
 
-        Storage::deleteDirectory(env('AWS_PASTA') . 'galerias/' . $galeria->id);
+        Storage::deleteDirectory(config('filesystems.prefixo') . 'galerias/' . $galeria->id);
 
         $galeria->delete();
 

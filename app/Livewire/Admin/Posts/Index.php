@@ -142,7 +142,7 @@ class Index extends Component
             }
         }
 
-        Storage::deleteDirectory(env('AWS_PASTA') . $secao . '/' . $post->id);
+        Storage::deleteDirectory(config('filesystems.prefixo') . $secao . '/' . $post->id);
 
         $post->delete();
 

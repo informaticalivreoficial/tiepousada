@@ -143,7 +143,7 @@ class Form extends Component
             $galeriaGb = new GaleriaGb();
             $galeriaGb->galeria = $galeria->id;
             $galeriaGb->path = $arquivo->storeAs(
-                env('AWS_PASTA') . 'galerias/' . $galeria->id,
+                config('filesystems.prefixo') . 'galerias/' . $galeria->id,
                 Str::slug($this->titulo) . '-' . str_replace('.', '', microtime(true)) . '-' . $indice . '.' . $arquivo->extension()
             );
 

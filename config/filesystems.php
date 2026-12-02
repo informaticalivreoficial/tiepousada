@@ -1,5 +1,9 @@
 <?php
 
+// Pasta raiz dos arquivos dentro do bucket. Já faz parte dos caminhos
+// gravados no banco, por isso não é usada como "root" do disco.
+$prefixoArquivos = trim((string) env('R2_ROOT', env('AWS_PASTA', '')), '/');
+
 return [
 
     /*
@@ -13,7 +17,9 @@ return [
     |
     */
 
-    'default' => env('FILESYSTEM_DRIVER', 'local'),
+    'default' => env('FILESYSTEM_DISK', env('FILESYSTEM_DRIVER', 'local')),
+
+    'prefixo' => $prefixoArquivos === '' ? '' : $prefixoArquivos . '/',
 
     /*
     |--------------------------------------------------------------------------
@@ -51,6 +57,25 @@ return [
             'url' => env('AWS_URL'),
             'endpoint' => env('AWS_ENDPOINT'),
             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
+        ],
+
+        /*
+         * Cloudflare R2 (compatível com a API do S3).
+         * Usa as variáveis R2_* e cai para as AWS_* quando necessário.
+         * A URL pública vem do domínio customizado ou do r2.dev (R2_URL).
+         * Não há ACLs no R2: o acesso público é configurado no bucket.
+         */
+        's2' => [
+            'driver' => 's3',
+            'key' => env('R2_ACCESS_KEY_ID', env('AWS_ACCESS_KEY_ID')),
+            'secret' => env('R2_SECRET_ACCESS_KEY', env('AWS_SECRET_ACCESS_KEY')),
+            'region' => env('R2_REGION', env('AWS_DEFAULT_REGION', 'auto')),
+            'bucket' => env('R2_BUCKET', env('AWS_BUCKET')),
+            'url' => env('R2_URL', env('AWS_URL')),
+            'endpoint' => env('R2_ENDPOINT')
+                ?: (env('AWS_ENDPOINT')
+                    ?: (env('R2_ACCOUNT_ID') ? 'https://' . env('R2_ACCOUNT_ID') . '.r2.cloudflarestorage.com' : null)),
+            'use_path_style_endpoint' => env('R2_USE_PATH_STYLE_ENDPOINT', true),
         ],
 
     ],

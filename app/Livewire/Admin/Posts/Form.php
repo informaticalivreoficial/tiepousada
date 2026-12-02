@@ -206,7 +206,7 @@ class Form extends Component
             $postGb = new PostGb();
             $postGb->post = $post->id;
             $postGb->path = $arquivo->storeAs(
-                env('AWS_PASTA') . $secao . '/' . $post->id,
+                config('filesystems.prefixo') . $secao . '/' . $post->id,
                 Str::slug($this->titulo) . '-' . str_replace('.', '', microtime(true)) . '-' . $indice . '.' . $arquivo->extension()
             );
 

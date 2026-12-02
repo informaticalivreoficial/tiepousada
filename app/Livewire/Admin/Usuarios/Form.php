@@ -341,7 +341,7 @@ class Form extends Component
     private function armazenarAvatar(): string
     {
         return $this->avatar->storeAs(
-            env('AWS_PASTA') . 'user',
+            config('filesystems.prefixo') . 'user',
             Str::slug($this->name) . '-' . str_replace('.', '', microtime(true)) . '.' . $this->avatar->extension()
         );
     }

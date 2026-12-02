@@ -70,7 +70,7 @@ class Index extends Component
             $imagem->delete();
         }
 
-        Storage::deleteDirectory(env('AWS_PASTA') . 'apartamentos/' . $apartamento->id);
+        Storage::deleteDirectory(config('filesystems.prefixo') . 'apartamentos/' . $apartamento->id);
         $apartamento->delete();
 
         $this->cancelarExclusao();

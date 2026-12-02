@@ -124,7 +124,7 @@ class Form extends Component
     private function armazenarImagem(): string
     {
         return $this->imagem->storeAs(
-            env('AWS_PASTA') . 'selos',
+            config('filesystems.prefixo') . 'selos',
             Str::slug($this->titulo) . '-' . str_replace('.', '', microtime(true)) . '.' . $this->imagem->extension()
         );
     }
