@@ -7,7 +7,6 @@ use App\Http\Controllers\Admin\{
     ApartamentoController,
     EmailController,
     ConfigController,
-    NewsletterController,
     SitemapController,
     WhatsappController
 };
@@ -25,6 +24,10 @@ use App\Livewire\Admin\Galerias\Form as GaleriaForm;
 use App\Livewire\Admin\Galerias\Index as GaleriaIndex;
 use App\Livewire\Admin\Menus\Form as MenuForm;
 use App\Livewire\Admin\Menus\Index as MenuIndex;
+use App\Livewire\Admin\Newsletter\Emails\Form as NewsletterEmailForm;
+use App\Livewire\Admin\Newsletter\Emails\Index as NewsletterEmailIndex;
+use App\Livewire\Admin\Newsletter\Listas\Form as NewsletterListaForm;
+use App\Livewire\Admin\Newsletter\Listas\Index as NewsletterListaIndex;
 use App\Livewire\Admin\Posts\Form as PostForm;
 use App\Livewire\Admin\Posts\Index as PostIndex;
 use App\Livewire\Admin\Reservas\Form as ReservaForm;
@@ -88,23 +91,13 @@ Route::group(['namespace' => 'Web', 'as' => 'web.'], function () {
 Route::prefix('admin')->middleware('auth')->group( function(){
 
     //******************************* Newsletter *********************************************/
-    Route::match(['post', 'get'], 'listas/padrao', [NewsletterController::class, 'padraoMark'])->name('listas.padrao');
-    Route::get('listas/set-status', [NewsletterController::class, 'listaSetStatus'])->name('listas.listaSetStatus');
-    Route::get('listas/delete', [NewsletterController::class, 'listaDelete'])->name('listas.delete');
-    Route::delete('listas/deleteon', [NewsletterController::class, 'listaDeleteon'])->name('listas.deleteon');
-    Route::put('listas/{id}', [NewsletterController::class, 'listasUpdate'])->name('listas.update');
-    Route::get('listas/{id}/editar', [NewsletterController::class, 'listasEdit'])->name('listas.edit');
-    Route::get('listas/cadastrar', [NewsletterController::class, 'listasCreate'])->name('listas.create');
-    Route::post('listas/store', [NewsletterController::class, 'listasStore'])->name('listas.store');
-    Route::get('listas', [NewsletterController::class, 'listas'])->name('listas');
+    Route::get('listas/emails/categoria/{categoria}', NewsletterEmailIndex::class)->name('lista.newsletters');
+    Route::get('listas/email/cadastrar', NewsletterEmailForm::class)->name('lista.newsletter.create');
+    Route::get('listas/email/{id}/edit', NewsletterEmailForm::class)->name('listas.newsletter.edit');
 
-    Route::put('listas/email/{id}', [NewsletterController::class, 'newsletterUpdate'])->name('listas.newsletter.update');
-    Route::get('listas/email/{id}/edit', [NewsletterController::class, 'newsletterEdit'])->name('listas.newsletter.edit');
-    Route::get('listas/email/delete', [NewsletterController::class, 'emailDelete'])->name('listas.newsletter.delete');
-    Route::delete('listas/email/deleteon', [NewsletterController::class, 'emailDeleteon'])->name('listas.newsletter.deleteon');
-    Route::get('listas/email/cadastrar', [NewsletterController::class, 'newsletterCreate'])->name('lista.newsletter.create');
-    Route::post('listas/email/store', [NewsletterController::class, 'newsletterStore'])->name('listas.newsletter.store');
-    Route::get('listas/emails/categoria/{categoria}', [NewsletterController::class, 'newsletters'])->name('lista.newsletters');
+    Route::get('listas', NewsletterListaIndex::class)->name('listas');
+    Route::get('listas/cadastrar', NewsletterListaForm::class)->name('listas.create');
+    Route::get('listas/{id}/editar', NewsletterListaForm::class)->name('listas.edit');
 
     //******************************* WhatsApp *********************************************/
     Route::match(['post', 'get'], 'whatsapp/padrao', [WhatsappController::class, 'padraoMark'])->name('lista.whatsapp.padrao');
