@@ -15,7 +15,6 @@ use App\Http\Controllers\Admin\{
     MenuController,
     NewsletterController,
     ReservaController,
-    SeloController,
     SitemapController,
     SlideController,
     WhatsappController
@@ -26,6 +25,8 @@ use App\Http\Controllers\Web\SendWhatsappController;
 use App\Http\Controllers\Web\WebController;
 use App\Livewire\Admin\Apartamentos\Form as ApartamentoForm;
 use App\Livewire\Admin\Apartamentos\Index as ApartamentoIndex;
+use App\Livewire\Admin\Selos\Form as SeloForm;
+use App\Livewire\Admin\Selos\Index as SeloIndex;
 
 Route::group(['namespace' => 'Web', 'as' => 'web.'], function () {
 
@@ -192,14 +193,9 @@ Route::prefix('admin')->middleware('auth')->group( function(){
     Route::get('avaliacoes', [AvaliacaoController::class, 'index'])->name('avaliacoes.index');
 
     //****************************** Selos *******************************************/
-    Route::get('selos/set-status', [SeloController::class, 'seloSetStatus'])->name('selo.SetStatus');
-    Route::delete('selos/deleteon', [SeloController::class, 'deleteon'])->name('selos.deleteon');
-    Route::get('selos/delete', [SeloController::class, 'delete'])->name('selos.delete');
-    Route::put('selos/{id}', [SeloController::class, 'update'])->name('selos.update');
-    Route::get('selos/{id}/edit', [SeloController::class, 'edit'])->name('selos.edit');
-    Route::get('selos/create', [SeloController::class, 'create'])->name('selos.create');
-    Route::post('selos/store', [SeloController::class, 'store'])->name('selos.store');
-    Route::get('/selos', [SeloController::class, 'index'])->name('selos.index');
+    Route::get('selos/{selo}/edit', SeloForm::class)->name('selos.edit');
+    Route::get('selos/create', SeloForm::class)->name('selos.create');
+    Route::get('/selos', SeloIndex::class)->name('selos.index');
 
     //****************************** Menu *******************************************/
     Route::get('menus/set-status', [MenuController::class, 'menuSetStatus'])->name('menus.menuSetStatus');
