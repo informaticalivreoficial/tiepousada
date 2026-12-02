@@ -7,7 +7,6 @@ use App\Http\Controllers\Admin\{
     ApartamentoController,
     UserController,
     EmailController,
-    PostController,
     ConfigController,
     NewsletterController,
     ReservaController,
@@ -28,6 +27,8 @@ use App\Livewire\Admin\Galerias\Form as GaleriaForm;
 use App\Livewire\Admin\Galerias\Index as GaleriaIndex;
 use App\Livewire\Admin\Menus\Form as MenuForm;
 use App\Livewire\Admin\Menus\Index as MenuIndex;
+use App\Livewire\Admin\Posts\Form as PostForm;
+use App\Livewire\Admin\Posts\Index as PostIndex;
 use App\Livewire\Admin\Selos\Form as SeloForm;
 use App\Livewire\Admin\Selos\Index as SeloIndex;
 use App\Livewire\Admin\Slides\Form as SlideForm;
@@ -141,21 +142,11 @@ Route::prefix('admin')->middleware('auth')->group( function(){
     Route::get('categorias/{categoria}/edit', CategoriaForm::class)->name('categorias.edit');
 
     //********************** Blog ************************************************/
-    Route::match(['post', 'get'], 'posts/destaque', [PostController::class, 'destaqueMark'])->name('posts.destaque');
-    Route::get('posts/set-status', [PostController::class, 'postSetStatus'])->name('posts.postSetStatus');
-    Route::get('posts/set-menu', [PostController::class, 'postSetMenu'])->name('posts.postSetMenu');
-    Route::get('posts/delete', [PostController::class, 'delete'])->name('posts.delete');
-    Route::delete('posts/deleteon', [PostController::class, 'deleteon'])->name('posts.deleteon');
-    Route::post('posts/image-set-cover', [PostController::class, 'imageSetCover'])->name('posts.imageSetCover');
-    Route::delete('posts/image-remove', [PostController::class, 'imageRemove'])->name('posts.imageRemove');
-    Route::put('posts/{id}', [PostController::class, 'update'])->name('posts.update');
-    Route::get('posts/{id}/edit', [PostController::class, 'edit'])->name('posts.edit');
-    Route::get('posts/create', [PostController::class, 'create'])->name('posts.create');
-    Route::post('posts/store', [PostController::class, 'store'])->name('posts.store');
-    Route::post('posts/categoriaList', [PostController::class, 'categoriaList'])->name('posts.categoriaList');
-    Route::get('posts/artigos', [PostController::class, 'index'])->name('posts.artigos');
-    Route::get('posts/noticias', [PostController::class, 'index'])->name('posts.noticias');
-    Route::get('posts/paginas', [PostController::class, 'index'])->name('posts.paginas');
+    Route::get('posts/artigos', PostIndex::class)->name('posts.artigos')->defaults('secao', 'artigos');
+    Route::get('posts/noticias', PostIndex::class)->name('posts.noticias')->defaults('secao', 'noticias');
+    Route::get('posts/paginas', PostIndex::class)->name('posts.paginas')->defaults('secao', 'paginas');
+    Route::get('posts/create', PostForm::class)->name('posts.create');
+    Route::get('posts/{id}/edit', PostForm::class)->name('posts.edit');
 
     //*********************** Email **********************************************/
     Route::get('email/suporte', [EmailController::class, 'suporte'])->name('email.suporte');
