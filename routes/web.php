@@ -10,7 +10,6 @@ use App\Http\Controllers\Admin\{
     PostController,
     ConfigController,
     GaleriaController,
-    MenuController,
     NewsletterController,
     ReservaController,
     SitemapController,
@@ -27,6 +26,8 @@ use App\Livewire\Admin\Avaliacoes\Form as AvaliacaoForm;
 use App\Livewire\Admin\Avaliacoes\Index as AvaliacaoIndex;
 use App\Livewire\Admin\Categorias\Form as CategoriaForm;
 use App\Livewire\Admin\Categorias\Index as CategoriaIndex;
+use App\Livewire\Admin\Menus\Form as MenuForm;
+use App\Livewire\Admin\Menus\Index as MenuIndex;
 use App\Livewire\Admin\Selos\Form as SeloForm;
 use App\Livewire\Admin\Selos\Index as SeloIndex;
 
@@ -190,14 +191,9 @@ Route::prefix('admin')->middleware('auth')->group( function(){
     Route::get('/selos', SeloIndex::class)->name('selos.index');
 
     //****************************** Menu *******************************************/
-    Route::get('menus/set-status', [MenuController::class, 'menuSetStatus'])->name('menus.menuSetStatus');
-    Route::delete('menus/deleteon', [MenuController::class, 'deleteon'])->name('menus.deleteon');
-    Route::get('menus/delete', [MenuController::class, 'delete'])->name('menus.delete');
-    Route::put('menus/{id}', [MenuController::class, 'update'])->name('menus.update');
-    Route::get('menus/{id}/edit', [MenuController::class, 'edit'])->name('menus.edit');
-    Route::get('menus/create', [MenuController::class, 'create'])->name('menus.create');
-    Route::post('menus/store', [MenuController::class, 'store'])->name('menus.store');
-    Route::get('/menus', [MenuController::class, 'index'])->name('menus.index');
+    Route::get('menus', MenuIndex::class)->name('menus.index');
+    Route::get('menus/create/{catpai?}', MenuForm::class)->name('menus.create');
+    Route::get('menus/{menu}/edit', MenuForm::class)->name('menus.edit');
 
     //****************************** Galerias *******************************************/
     Route::get('galerias/set-status', [GaleriaController::class, 'galeriaSetStatus'])->name('galerias.galeriaSetStatus');
