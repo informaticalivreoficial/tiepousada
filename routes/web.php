@@ -13,7 +13,6 @@ use App\Http\Controllers\Admin\{
     NewsletterController,
     ReservaController,
     SitemapController,
-    SlideController,
     WhatsappController
 };
 use App\Http\Controllers\Web\RssFeedController;
@@ -30,6 +29,8 @@ use App\Livewire\Admin\Menus\Form as MenuForm;
 use App\Livewire\Admin\Menus\Index as MenuIndex;
 use App\Livewire\Admin\Selos\Form as SeloForm;
 use App\Livewire\Admin\Selos\Index as SeloIndex;
+use App\Livewire\Admin\Slides\Form as SlideForm;
+use App\Livewire\Admin\Slides\Index as SlideIndex;
 
 Route::group(['namespace' => 'Web', 'as' => 'web.'], function () {
 
@@ -121,14 +122,9 @@ Route::prefix('admin')->middleware('auth')->group( function(){
     Route::get('whatsapp/numeros/categoria/{categoria}', [WhatsappController::class, 'numeros'])->name('lista.numeros');
 
     //******************* Slides ************************************************/
-    Route::get('slides/set-status', [SlideController::class, 'slideSetStatus'])->name('slides.slideSetStatus');
-    Route::get('slides/delete', [SlideController::class, 'delete'])->name('slides.delete');
-    Route::delete('slides/deleteon', [SlideController::class, 'deleteon'])->name('slides.deleteon');
-    Route::put('slides/{slide}', [SlideController::class, 'update'])->name('slides.update');
-    Route::get('slides/{slide}/edit', [SlideController::class, 'edit'])->name('slides.edit');
-    Route::get('slides/create', [SlideController::class, 'create'])->name('slides.create');
-    Route::post('slides/store', [SlideController::class, 'store'])->name('slides.store');
-    Route::get('slides', [SlideController::class, 'index'])->name('slides.index');    
+    Route::get('slides', SlideIndex::class)->name('slides.index');
+    Route::get('slides/create', SlideForm::class)->name('slides.create');
+    Route::get('slides/{slide}/edit', SlideForm::class)->name('slides.edit');
 
     //******************** Sitemap *********************************************/
     Route::get('gerarxml', [SitemapController::class, 'gerarxml'])->name('admin.gerarxml');
