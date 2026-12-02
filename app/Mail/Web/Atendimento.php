@@ -34,7 +34,7 @@ class Atendimento extends Mailable
         return new Envelope(
             subject: '✅ Contato via site',  
             from: new Address(env('MAIL_FROM_ADDRESS'), env('APP_NAME')), // Remetente
-            to: [new Address('contato@pousadadotie.com.br', env('APP_NAME'))], // Destinatário                 
+            to: [new Address('atendimento@ubatubatimes.com.br', env('APP_NAME'))], // Destinatário                 
             replyTo: [
                 new Address($this->data['reply_email'], $this->data['reply_name']),
             ],
