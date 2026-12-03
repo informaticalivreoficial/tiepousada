@@ -84,7 +84,7 @@
                         </div>
         
                         <div class="field-container col-xs-5 col-md-5">
-                            <a target="_blank" href="http://www.booking.com/hotel/br/pousada-do-tia-c.html?aid=330843;lang=pt-br"><input style="padding: 20px; width:99%; font-size: 16px;" type="button" class="contact-submit btn colored1" name="submit" value="Booking.com"/></a>
+                            <a target="_blank" href="https://booking.com/hotel/br/pousada-do-tia-c.html?aid=330843;lang=pt-br"><input style="padding: 20px; width:99%; font-size: 16px;" type="button" class="contact-submit btn colored1" name="submit" value="Booking.com"/></a>
                         </div>    
                     </div>
     
