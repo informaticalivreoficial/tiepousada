@@ -650,3 +650,18 @@ A remoção de `.github/workflows/deploy.yml` ficou fora desses commits por ser 
 - `php artisan view:cache` OK.
 
 **Pendências:** nenhuma.
+
+## 2026-12-02 — Corrige Mixed Content (URLs http) atrás de proxy HTTPS
+
+**Objetivo:** resolver o bloqueio de Mixed Content nos formulários AJAX do tema `default` em produção: o `route('web.sendEmail')` era gerado como `http://` mesmo com o site em HTTPS, porque o Laravel não confiava no proxy (Traefik/Coolify + Cloudflare) e ignorava o `X-Forwarded-Proto`.
+
+**Feito:**
+- `app/Http/Middleware/TrustProxies.php`: `$proxies = '*'`, fazendo o Laravel ler `X-Forwarded-Proto`/`X-Forwarded-Host` e gerar URLs `https://`.
+- Teste `rotas geram https quando proxy informa https` em `tests/Feature/Thema2026Test.php`, cobrindo `/atendimento` do tema `default`.
+- Migrations pendentes de produção aplicadas em container (`two_factor`, `thema_2026`, normalização do tema 2024), resolvendo o 500 no login por falta de `two_factor_code`.
+
+**Arquivos:** `app/Http/Middleware/TrustProxies.php`, `tests/Feature/Thema2026Test.php`.
+
+**Testes:** `php artisan test` (a rodar completo após o commit) e validação na origem de produção de que `/atendimento` passa a gerar `https://.../sendEmail`.
+
+**Pendências:** configurar `php artisan migrate --force` como Post Deployment Command no Coolify; ativar `thema-2026` em Admin → Configurações → Tema, se desejado.

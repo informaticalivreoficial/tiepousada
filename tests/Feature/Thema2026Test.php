@@ -105,6 +105,18 @@ class Thema2026Test extends TestCase
         Mail::assertSent(AvaliacaoCriada::class);
     }
 
+    public function test_rotas_geram_https_quando_proxy_informa_https(): void
+    {
+        \App\Models\Configuracoes::where('id', 1)->update(['template' => 'default']);
+
+        $resposta = $this->withHeaders(['X-Forwarded-Proto' => 'https'])
+            ->get('/atendimento');
+
+        $resposta->assertOk();
+        $this->assertMatchesRegularExpression('/https:\/\/[^"\' ]*sendEmail/', $resposta->getContent());
+        $this->assertDoesNotMatchRegularExpression('/http:\/\/[^"\' ]*sendEmail/', $resposta->getContent());
+    }
+
     public function test_rodape_renderiza_sem_html_escapado(): void
     {
         \App\Models\Configuracoes::where('id', 1)->update(['template' => 'thema-2026']);
