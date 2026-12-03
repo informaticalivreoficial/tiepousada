@@ -665,3 +665,21 @@ A remoção de `.github/workflows/deploy.yml` ficou fora desses commits por ser 
 **Testes:** `php artisan test` (a rodar completo após o commit) e validação na origem de produção de que `/atendimento` passa a gerar `https://.../sendEmail`.
 
 **Pendências:** configurar `php artisan migrate --force` como Post Deployment Command no Coolify; ativar `thema-2026` em Admin → Configurações → Tema, se desejado.
+
+## 2026-12-02 — Configuração de e-mail local (Mailpit) e destinatário do contato
+
+**Objetivo:** corrigir o 500 no envio do formulário de atendimento em localhost, causado por `MAIL_MAILER=mailtrap` (mailer inexistente no Laravel) e ausência de `MAIL_HOST`/`MAIL_USERNAME`/`MAIL_PASSWORD`.
+
+**Feito:**
+- `.env` local (não versionado) ajustado para o **Mailpit** do Sail: `MAIL_MAILER=smtp`, `MAIL_HOST=mailpit`, `MAIL_PORT=1025`, `MAIL_ENCRYPTION=null`, `MAIL_FROM_ADDRESS="contato@pousadadotie.com.br"`.
+- `config:clear`/`optimize:clear` executado para recarregar a configuração.
+- `app/Mail/Web/Atendimento.php`: destinatário corrigido de `atendimento@ubatubatimes.com.br` (outro projeto) para `contato@pousadadotie.com.br`.
+- Testado `GET /sendEmail` local: **200** e mensagem “✅ Contato via site” recebida no Mailpit (`http://localhost:8025`) para `contato@pousadadotie.com.br`.
+
+**Arquivos:** `app/Mail/Web/Atendimento.php`, `.env` (local, não versionado).
+
+**Testes:** envio local via endpoint e verificação no Mailpit; `php artisan optimize:clear` OK.
+
+**Pendências:**
+- Para usar Mailtrap em vez do Mailpit, configurar `MAIL_MAILER=smtp`, `MAIL_HOST` do Mailtrap (sandbox/live), `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` e `MAIL_ENCRYPTION=tls`. `MAILTRAP_HOST` sozinho não é lido pelo Laravel.
+- Falhas de SMTP no tema `default` ainda retornam 500; avaliar `try/catch` no `SendEmailController` para devolver JSON de erro amigável.
