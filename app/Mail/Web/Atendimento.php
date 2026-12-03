@@ -29,7 +29,7 @@ class Atendimento extends Mailable
     /**
      * Get the message envelope.
      */
-    public function envelope(): Envelope
+    public function envelope(): Envelope  
     {
         return new Envelope(
             subject: '✅ Contato via site',  
