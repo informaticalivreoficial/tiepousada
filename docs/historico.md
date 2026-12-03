@@ -683,3 +683,22 @@ A remoção de `.github/workflows/deploy.yml` ficou fora desses commits por ser 
 **Pendências:**
 - Para usar Mailtrap em vez do Mailpit, configurar `MAIL_MAILER=smtp`, `MAIL_HOST` do Mailtrap (sandbox/live), `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` e `MAIL_ENCRYPTION=tls`. `MAILTRAP_HOST` sozinho não é lido pelo Laravel.
 - Falhas de SMTP no tema `default` ainda retornam 500; avaliar `try/catch` no `SendEmailController` para devolver JSON de erro amigável.
+
+## 2026-12-02 — Mailer `mailtrap` no Laravel e validação do Mailtrap local
+
+**Objetivo:** fazer o projeto usar o Mailtrap (Email Sending/API SMTP) em vez do Mailpit, corrigindo o erro `Mailer [mailtrap] is not defined` e a autenticação SMTP.
+
+**Feito:**
+- `config/mail.php`: adicionado o mailer `mailtrap` (transport smtp) lendo `MAILTRAP_HOST`, `MAILTRAP_PORT`, `MAILTRAP_ENCRYPTION`, `MAILTRAP_USERNAME` e `MAILTRAP_PASSWORD`, com fallback da senha para `MAILTRAP_API_KEY` (no Mailtrap Sending o usuário é `api` e a senha é o token).
+- `.env` local (não versionado): `MAIL_MAILER=mailtrap`, `MAILTRAP_HOST=live.smtp.mailtrap.io`, porta 587, TLS, usuário `api` e API key como senha.
+- `config:clear`/`optimize:clear` executado.
+- Teste `GET /sendEmail` local: autenticação no Mailtrap OK. O envio só passou com `MAIL_FROM_ADDRESS=suporte@informaticalivre.com.br`, porque o domínio `pousadadotie.com.br` ainda não está verificado no Mailtrap.
+- Erro do Mailtrap com o domínio da pousada: `550 5.7.1 Sending from domain pousadadotie.com.br is not allowed`.
+
+**Arquivos:** `config/mail.php`, `.env` (local, não versionado), `docs/historico.md`.
+
+**Testes:** `GET /sendEmail` local com Mailtrap => 200 e JSON de sucesso usando remetente de domínio verificado.
+
+**Pendências:**
+- Verificar o domínio `pousadadotie.com.br` no Mailtrap (Sending Domains → DNS/SPF/DKIM) e então voltar `MAIL_FROM_ADDRESS` para `contato@pousadadotie.com.br`.
+- Em produção (Coolify), cadastrar `MAILTRAP_HOST`, `MAILTRAP_PORT`, `MAILTRAP_USERNAME`, `MAILTRAP_PASSWORD`/`MAILTRAP_API_KEY` e `MAILTRAP_ENCRYPTION`; o código do mailer `mailtrap` precisa ser commitado e deployado.
